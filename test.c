@@ -40,21 +40,24 @@ void	ft_putstr_fd(char *c, int fd)
 int	main(void)
 {
 	int		buffer_size;
-	int		fd;
-	char	*line;
-	int		i;
-	int		j;
-	
-	fd = open("/home/rsiba/Stud42/ProgrammingFundamentals/get_next_line/fichier.txt", O_RDONLY);
-	buffer_size = 8;
 	char	buf[buffer_size + 1];
-	read(fd, buf, buffer_size);
-	i = 0;
-	j = 0;
-	while (j < buffer_size)
-		line[j++] = buf[i++];
-	line[j] = '\0';
-	// ft_putstr_fd(line, 1);
-	printf("voici : %s", line);
+	int		fd;
+	// char	*line;
+	ssize_t	i;
+	// int		j;
+	
+	fd = open("/home/rouqa/get_next_line/fichier.txt", O_RDONLY);
+	if (fd == -1)	
+		return (-1);
+	else if (fd == EOF)
+		return (0);
+	buffer_size = 8;
+	i = read(fd, buf, buffer_size);
+	while (i > 0)
+	{
+		write (1, buf, i);
+		i = read(fd, buf, buffer_size);
+	}
+	close (fd);
 	return (0);
 }
