@@ -25,12 +25,11 @@ char	*ft_copy(char *line, char *buf)
 
 	j = 0;
 	i = 0;
-	while (buf[i] != '\n')
+	while (buf[i] != '\n' && buf[i])
 		line[j++] = buf[i++];
 	if (buf[i] == '\n')
 		line[j++] = '\n';
-	line[j] = '\n';
-	printf("%s", line);
+	line[j] = '\0';
 	return (line);
 }
 
@@ -49,10 +48,15 @@ char	*get_next_line(int fd)
 	else if (fd == EOF)
 		return ("Fin de fichier");
 	nb_octet_lu = 1;
-	reste = malloc(sizeof(char));
+	// reste = malloc(sizeof(char));
+	// if (!reste)
+	// 	return (NULL);
 	while (nb_octet_lu > 0)
 	{
 		nb_octet_lu = read(fd, buf, BUFFER_SIZE);
+		buf[nb_octet_lu] = '\0';
+		if (nb_octet_lu <= 0)
+			return ("Probleme");
 		i = 0;
 		while (buf[i] != 0 && buf[i] != '\n')
 			i++;
@@ -80,7 +84,7 @@ int	main(void)
 {
 	int		fd;
 
-	fd = open("/home/rsiba/Stud42/ProgrammingFundamentals/get_next_line/fichier.txt", O_RDONLY);
+	fd = open("/home/rouqa/get_next_line/fichier.txt", O_RDONLY);
 	get_next_line(fd);
 	return (0);
 }
