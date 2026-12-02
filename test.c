@@ -6,58 +6,81 @@
 /*   By: rsiba <rsiba@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 11:49:07 by rsiba             #+#    #+#             */
-/*   Updated: 2026/12/01 14:50:49 by rsiba            ###   ########.fr       */
+/*   Updated: 2026/12/02 14:36:40 by rsiba            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 // #include "get_next_line.h"
+
+#define BUFFER_SIZE 8
 #include <unistd.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <fcntl.h>
 
-void	ft_putchar_fd(char c, int fd)
+char	*ft_copy(char *line, char *buf)
 {
-	write(fd, &c, 1);
+	size_t	j;
+	size_t	i;
+
+	j = 0;
+	i = 0;
+	while (buf[i] != '\n')
+		line[j++] = buf[i++];
+	if (buf[i] == '\n')
+		line[j++] = '\n';
+	line[j] = '\n';
+	printf("%s", line);
+	return (line);
 }
 
-void	ft_putstr_fd(char *c, int fd)
+char	*get_next_line(int fd)
 {
-	int i = 0;
-	while (c[i])
-		write(fd, &c[i++], 1);
+	char		buf[BUFFER_SIZE + 1];
+	size_t		nb_octet_lu;
+	size_t		i;
+	static char	*reste;
+	char		*result;
+	char		*line;
+	size_t		start_rest;
+
+	if (fd == -1)
+		return ("Probleme");
+	else if (fd == EOF)
+		return ("Fin de fichier");
+	nb_octet_lu = 1;
+	reste = malloc(sizeof(char));
+	while (nb_octet_lu > 0)
+	{
+		nb_octet_lu = read(fd, buf, BUFFER_SIZE);
+		i = 0;
+		while (buf[i] != 0 && buf[i] != '\n')
+			i++;
+		if (buf[i] == '\n')
+			i++;
+		line = malloc(sizeof(char) * (i + 1));
+		if (!line)
+			return (NULL);
+		result = ft_copy(line, buf);
+		printf("%s\n", result);
+		// start_rest = i;
+		// if (buf[i])
+		// {
+		// 	while (buf[i])
+		// 		i++;
+		// 	realloc(reste, i);
+		// 	ft_copy(&reste, &buf[start_rest]);
+		// }
+	}
+	close (fd);
+	return (result);
 }
-// Actuellemt mon code renvoie ce qu'il y a dans le fichier "fichier.txt"
-//  mais s'arrete selon la taille de n 
-
-// sans encore prendre en compte le fait qu on doit s arreteer ligne par 
-// ligne il faudrait dans un premier temps affichier tout le 
-// fichier qu importe la taille de n
-
-// pour se faire il faudrait faire une boucle qui reinitialise a chaque 
-// pour quil puisse afficher le reste a chaque fois  
 
 int	main(void)
 {
-	int		buffer_size;
-	char	buf[buffer_size + 1];
 	int		fd;
-	// char	*line;
-	ssize_t	i;
-	// int		j;
-	
-	fd = open("/home/rouqa/get_next_line/fichier.txt", O_RDONLY);
-	if (fd == -1)	
-		return (-1);
-	else if (fd == EOF)
-		return (0);
-	buffer_size = 8;
-	i = read(fd, buf, buffer_size);
-	while (i > 0)
-	{
-		write (1, buf, i);
-		i = read(fd, buf, buffer_size);
-	}
-	close (fd);
+
+	fd = open("/home/rsiba/Stud42/ProgrammingFundamentals/get_next_line/fichier.txt", O_RDONLY);
+	get_next_line(fd);
 	return (0);
 }
