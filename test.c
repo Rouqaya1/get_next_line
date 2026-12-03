@@ -6,7 +6,7 @@
 /*   By: rsiba <rsiba@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 11:49:07 by rsiba             #+#    #+#             */
-/*   Updated: 2026/12/02 14:36:40 by rsiba            ###   ########.fr       */
+/*   Updated: 2026/12/03 11:28:24 by rsiba            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,9 +27,14 @@ char	*ft_copy(char *line, char *buf)
 	i = 0;
 	while (buf[i] != '\n' && buf[i])
 		line[j++] = buf[i++];
+<<<<<<< HEAD
 	if (buf[i] == '\n')
 		line[j++] = '\n';
 	line[j] = '\0';
+=======
+	line[j] = '\0';
+	printf("%s", line);
+>>>>>>> 67e0184 (Dn le fichier gnl utils ajout de fonction strlen et ft copy reste et line (agit un peu comme un mauvais join) et check reste pour ce aui est des fct)
 	return (line);
 }
 
@@ -60,13 +65,17 @@ char	*get_next_line(int fd)
 		i = 0;
 		while (buf[i] != 0 && buf[i] != '\n')
 			i++;
-		if (buf[i] == '\n')
+		if (i > nb_octet_lu)
+		{
+			printf("La ya un pb voici la taille de i : %u et voici le nombre d octer lu %u", i, nb_octet_lu);
+			return ("la la ya un pb");
+		}
+		else if (buf[i] == '\n')
 			i++;
 		line = malloc(sizeof(char) * (i + 1));
 		if (!line)
 			return (NULL);
-		result = ft_copy(line, buf);
-		printf("%s\n", result);
+		printf("%s\n", ft_copy(line, buf));
 		// start_rest = i;
 		// if (buf[i])
 		// {
