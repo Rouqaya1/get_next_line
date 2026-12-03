@@ -26,38 +26,38 @@ size_t	ft_strlen(char *s){
 	return (i);
 }
 
-char	check_reste(static char *reste)
-{
-	nb_octet_lu = 1;
-		while (nb_octet_lu > 0)
-		{
-			len_reste = ft_strlen(reste);
-			nb_octet_lu = read(fd, buf, BUFFER_SIZE);
-			if (nb_octet_lu == -1)
-				return ("Une erreur lors de la lecture du doc");
-			else if (nb_octet_lu == EOF)
-				return ("Fin du document");
-			temp = malloc(sizeof(char) * (len_reste + nb_octet_lu + 1));
-			if (!temp)
-				return (NULL);
-			reste = temp;
-			ft_copy_rest(reste, buf, len_reste);
-			ft_copy_line(reste);
-		}
-}
+// char	check_reste(static char *reste)
+// {
+// 	nb_octet_lu = 1;
+// 		while (nb_octet_lu > 0)
+// 		{
+// 			len_reste = ft_strlen(reste);
+// 			nb_octet_lu = read(fd, buf, BUFFER_SIZE);
+// 			if (nb_octet_lu == -1)
+// 				return ("Une erreur lors de la lecture du doc");
+// 			else if (nb_octet_lu == EOF)
+// 				return ("Fin du document");
+// 			temp = malloc(sizeof(char) * (len_reste + nb_octet_lu + 1));
+// 			if (!temp)
+// 				return (NULL);
+// 			reste = temp;
+// 			ft_copy_rest(reste, buf, len_reste);
+// 			ft_copy_line(reste);
+// 		}
+// }
 
-char	*ft_copy_rest(static char *reste, char *buf, int len)
+char	*ft_copy_rest(char *reste, char *buf, int len)
 {
 	int	i;
 
 	i = 0;
 	while (buf[i])
-		reste[len++] = buf[i++]
+		reste[len++] = buf[i++];
 	reste[len] = '\0';
 	return (reste);
 }
 
-char	*ft_copy_line(static char *reste)
+char	*ft_copy_line(char *reste)
 {
 	size_t	i;
 	char	*line;
@@ -77,7 +77,8 @@ char	*ft_copy_line(static char *reste)
 		i++;	
 	}
 	line[i] = '\0';
-	return (line);
+	printf("%s", line);
+	return(line);
 }
 
 
@@ -123,17 +124,17 @@ char	*get_next_line(int fd)
 		temp = malloc(sizeof(char) * (nb_octet_lu + 1));
 		len_reste = ft_strlen(reste);
 		reste = temp;
-		ft_copy_reste(reste, buf, len_reste);
+		ft_copy_rest(reste, buf, len_reste);
 		ft_copy_line(reste);
 	}
-
+	return (reste);
 }
 
 
 int	main(void)
 {
 	int	fd;
-	int	res;
+	char	*res;
 
 	fd = open("/home/rsiba/Stud42/ProgrammingFundamentals/get_next_line/fichier.txt", O_RDONLY);
 	res = get_next_line(fd);
