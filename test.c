@@ -27,14 +27,9 @@ char	*ft_copy(char *line, char *buf)
 	i = 0;
 	while (buf[i] != '\n' && buf[i])
 		line[j++] = buf[i++];
-<<<<<<< HEAD
 	if (buf[i] == '\n')
 		line[j++] = '\n';
 	line[j] = '\0';
-=======
-	line[j] = '\0';
-	printf("%s", line);
->>>>>>> 67e0184 (Dn le fichier gnl utils ajout de fonction strlen et ft copy reste et line (agit un peu comme un mauvais join) et check reste pour ce aui est des fct)
 	return (line);
 }
 

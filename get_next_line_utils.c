@@ -17,7 +17,8 @@
 #include <stdlib.h>
 #include <fcntl.h>
 
-size_t	ft_strlen(char *s){
+size_t	ft_strlen(char *s)
+{
 	size_t	i;
 
 	i = 0;
@@ -26,114 +27,110 @@ size_t	ft_strlen(char *s){
 	return (i);
 }
 
-// char	check_reste(static char *reste)
-// {
-// 	nb_octet_lu = 1;
-// 		while (nb_octet_lu > 0)
-// 		{
-// 			len_reste = ft_strlen(reste);
-// 			nb_octet_lu = read(fd, buf, BUFFER_SIZE);
-// 			if (nb_octet_lu == -1)
-// 				return ("Une erreur lors de la lecture du doc");
-// 			else if (nb_octet_lu == EOF)
-// 				return ("Fin du document");
-// 			temp = malloc(sizeof(char) * (len_reste + nb_octet_lu + 1));
-// 			if (!temp)
-// 				return (NULL);
-// 			reste = temp;
-// 			ft_copy_rest(reste, buf, len_reste);
-// 			ft_copy_line(reste);
-// 		}
-// }
-
-char	*ft_copy_rest(char *reste, char *buf, int len)
+char	*ft_join(char *rest, char *buf)
 {
-	int	i;
+	size_t	len_rest;
+	size_t	len_buf;
+	char	*new_rest;
+	size_t	i;
+	size_t	j;
 
+	if (!buf)
+		len_buf = 0;
+	else 
+		len_buf = ft_strlen(buf);
+	if (!rest)
+	len_rest = 0;
+	else 
+		len_rest = ft_strlen(rest);
+	new_rest = malloc(sizeof(char) * (len_buf + len_rest + 1));
+	if (!new_rest)
+	{
+		free(rest);
+		new_rest = NULL;
+		return (NULL);
+	}
 	i = 0;
-	while (buf[i])
-		reste[len++] = buf[i++];
-	reste[len] = '\0';
-	return (reste);
+	j = 0;
+	while (j < len_rest)
+		new_rest[i++] = rest[j++];
+	j = 0;
+	while (j < len_buf)
+		new_rest[i++] = buf[j++];
+	new_rest[i] = '\0';
+	free(rest);
+	return (new_rest);
 }
 
-char	*ft_copy_line(char *reste)
+int	verify_rest(char *rest)
 {
 	size_t	i;
-	char	*line;
 
 	i = 0;
-	while (reste[i] != '\n')
-		i++;
-	if (reste[i] == '\n')
-		i++;
-	line = malloc(sizeof(char) * (i + 1));
-	if (!line)
-		return (NULL);
-	i = 0;
-	while (reste[i] != '\n')
+	if (!rest)
+		return (0);
+	while (rest[i])
 	{
-		line[i] = reste[i];
-		i++;	
+		if (rest[i] == '\n')
+			return (1);
+		i++;
 	}
-	line[i] = '\0';
-	printf("%s", line);
-	return(line);
+	return (0);
 }
 
+char	*extract_line(char *rest)
+{
+
+}
 
 char	*get_next_line(int fd)
 {
-	static char *reste;
-	char		*temp;
-	size_t		len_reste;
-	int			nb_octet_lu;
+	static char *rest;
 	char		buf[BUFFER_SIZE + 1];
+	int			nb_octet_lu;
+	char		*temp;
+	char		*line;
 
-		// ICI C EST FAUX IL FAUDRA RASSSEMBLER LE DE 2 DEUXCODE DANS UNE FONCTION PCK Y FONT LA MEME CHOSE
-		// ====================================================================================================
-		// Chose du chose faites j ai mis le bout dans check reste mais j ai pas encore fait les modifs pour les parametre de la fct
-	reste = NULL;
-	if (reste)
+	nb_octet_lu = 1;
+	if (fd < 0)
+		return (NULL);
+	else if (BUFFER_SIZE <= 0)
+		return (NULL);
+	while (nb_octet_lu > 0)
 	{
-		nb_octet_lu = 1;
-		while (nb_octet_lu > 0)
+		temp = ft_join(rest, buf);
+		if (!temp)
 		{
-			len_reste = ft_strlen(reste);
-			nb_octet_lu = read(fd, buf, BUFFER_SIZE);
-			if (nb_octet_lu == -1)
-				return ("Une erreur lors de la lecture du doc");
-			else if (nb_octet_lu == EOF)
-				return ("Fin du document");
-			temp = malloc(sizeof(char) * (len_reste + nb_octet_lu + 1));
-			if (!temp)
-				return (NULL);
-			reste = temp;
-			ft_copy_rest(reste, buf, len_reste);
-			ft_copy_line(reste);
+			rest = NULL;
+			return (rest);
 		}
-		// ICI C EST FAUX IL FAUDRA RASSSEMBLER LE DE 2 DEUXCODE DANS UNE FONCTION PCK Y FONT LA MEME CHOSE
-	}
-	else if (!reste)
-	{
+		rest = temp;
+		if (verify_rest(rest))
+		{
+			line = extract_line(rest);
+			return (line);
+		}
 		nb_octet_lu = read(fd, buf, BUFFER_SIZE);
 		if (nb_octet_lu == -1)
-				return ("Une erreur lors de la lecture du doc");
-			else if (nb_octet_lu == EOF)
-				return ("Fin du document");
-		temp = malloc(sizeof(char) * (nb_octet_lu + 1));
-		len_reste = ft_strlen(reste);
-		reste = temp;
-		ft_copy_rest(reste, buf, len_reste);
-		ft_copy_line(reste);
+		{
+			free(rest);
+			return (rest = NULL);
+		}
+		else if (nb_octet_lu == 0)
+		{
+			line = extract_line(rest);
+			free(rest);
+			rest = NULL;
+			close(fd);
+			return (line);
+		}
+		buf[nb_octet_lu] = '\0';
 	}
-	return (reste);
 }
-
 
 int	main(void)
 {
-	int	fd;
+	int		fd;
 	char	*res;
 
 	fd = open("/home/rsiba/Stud42/ProgrammingFundamentals/get_next_line/fichier.txt", O_RDONLY);
