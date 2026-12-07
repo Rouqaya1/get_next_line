@@ -6,7 +6,7 @@
 /*   By: rsiba <rsiba@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 12:13:50 by rsiba             #+#    #+#             */
-/*   Updated: 2026/12/03 12:58:58 by rsiba            ###   ########.fr       */
+/*   Updated: 2026/12/07 11:48:28 by rsiba            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,7 @@ char	*ft_join(char *rest, char *buf)
 	else 
 		len_buf = ft_strlen(buf);
 	if (!rest)
-	len_rest = 0;
+		len_rest = 0;
 	else 
 		len_rest = ft_strlen(rest);
 	new_rest = malloc(sizeof(char) * (len_buf + len_rest + 1));
@@ -85,7 +85,7 @@ char	*extract_line(char *rest)
 
 char	*get_next_line(int fd)
 {
-	static char *rest;
+	static char	*rest;
 	char		buf[BUFFER_SIZE + 1];
 	int			nb_octet_lu;
 	char		*temp;
@@ -98,13 +98,6 @@ char	*get_next_line(int fd)
 		return (NULL);
 	while (nb_octet_lu > 0)
 	{
-		temp = ft_join(rest, buf);
-		if (!temp)
-		{
-			rest = NULL;
-			return (rest);
-		}
-		rest = temp;
 		if (verify_rest(rest))
 		{
 			line = extract_line(rest);
@@ -118,13 +111,24 @@ char	*get_next_line(int fd)
 		}
 		else if (nb_octet_lu == 0)
 		{
-			line = extract_line(rest);
-			free(rest);
-			rest = NULL;
-			close(fd);
-			return (line);
+			if (rest)
+			{
+				line = extract_line(rest);
+				free(rest);
+				rest = NULL;
+				return (line);
+			}
+			else
+				return (rest);
 		}
 		buf[nb_octet_lu] = '\0';
+		temp = ft_join(rest, buf);
+		if (!temp)
+		{
+			rest = NULL;
+			return (rest);
+		}
+		rest = temp;
 	}
 }
 
