@@ -136,7 +136,7 @@ char	*get_next_line(int fd)
 		}
 		else if (nb_octet_lu == 0)
 		{
-			if (rest)
+			if (rest && rest[0] != 0)
 			{
 				line = extract_line(rest);
 				free(rest);
