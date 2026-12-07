@@ -27,6 +27,36 @@ size_t	ft_strlen(char *s)
 	return (i);
 }
 
+char	*extract_line(char *rest)
+{
+	char	*line;
+	size_t	i;
+	size_t	len_line;
+	size_t	j;
+
+	i = 0;
+	while (rest[i] != '\n' && rest[i])
+		i++;
+	if (rest[i] == '\n')
+		i++;
+	len_line = i;
+	line = malloc(sizeof(char) * (len_line + 1));
+	if (!line)
+		return (NULL);
+	i = 0;
+	while (i < len_line)
+	{
+		line[i] = rest[i];
+		i++;
+	}
+	line[i] = '\0';
+	j = 0;
+	while (rest[i])
+		rest[j++] = rest[i++];
+	rest[j] = '\0';
+	return (line);
+}
+
 char	*ft_join(char *rest, char *buf)
 {
 	size_t	len_rest;
@@ -46,7 +76,6 @@ char	*ft_join(char *rest, char *buf)
 	new_rest = malloc(sizeof(char) * (len_buf + len_rest + 1));
 	if (!new_rest)
 	{
-		free(rest);
 		new_rest = NULL;
 		return (NULL);
 	}
@@ -78,10 +107,6 @@ int	verify_rest(char *rest)
 	return (0);
 }
 
-char	*extract_line(char *rest)
-{
-
-}
 
 char	*get_next_line(int fd)
 {
@@ -124,10 +149,7 @@ char	*get_next_line(int fd)
 		buf[nb_octet_lu] = '\0';
 		temp = ft_join(rest, buf);
 		if (!temp)
-		{
-			rest = NULL;
-			return (rest);
-		}
+			return (NULL);
 		rest = temp;
 	}
 }
