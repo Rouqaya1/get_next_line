@@ -10,14 +10,21 @@
 /*                                                                            */
 /* ************************************************************************** */
 
+#ifndef BUFFER_SIZE
+# define BUFFER_SIZE 42
+#endif
 #ifndef GET_NEXT_LINE
 # define GET_NEXT_LINE
-# define BUFFER_SIZE 8
 
 # include <unistd.h>
 # include <stdio.h>
 # include <stdlib.h>
 # include <fcntl.h>
 
+char	*get_next_line(int fd);
+size_t	ft_strlen(char *s);
+char	*extract_line(char *rest, size_t *len_rest);
+char	*ft_join(char *rest, char *buf, size_t *capacity, size_t *len_rest);
+int		verify_rest(char *rest, size_t len_rest);
 
 #endif

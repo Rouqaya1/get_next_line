@@ -11,11 +11,7 @@
 /* ************************************************************************** */
 
 
-#define BUFFER_SIZE 8
-#include <unistd.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <fcntl.h>
+#include "get_next_line.h"
 
 size_t	ft_strlen(char *s)
 {
@@ -27,7 +23,7 @@ size_t	ft_strlen(char *s)
 	return (i);
 }
 
-char	*extract_line(char *rest)
+char	*extract_line(char *rest, size_t *len_rest)
 {
 	char	*line;
 	size_t	i;
@@ -54,114 +50,50 @@ char	*extract_line(char *rest)
 	while (rest[i])
 		rest[j++] = rest[i++];
 	rest[j] = '\0';
+	*len_rest = j;
 	return (line);
 }
 
-char	*ft_join(char *rest, char *buf)
+char	*ft_join(char *rest, char *buf, size_t *capacity, size_t *len_rest)
 {
-	size_t	len_rest;
 	size_t	len_buf;
-	char	*new_rest;
 	size_t	i;
-	size_t	j;
-
-	if (!buf)
-		len_buf = 0;
-	else 
+	size_t	needed;
+	char	*temp;
+	
+	len_buf = 0;
+	if (buf)
 		len_buf = ft_strlen(buf);
-	if (!rest)
-		len_rest = 0;
-	else 
-		len_rest = ft_strlen(rest);
-	new_rest = malloc(sizeof(char) * (len_buf + len_rest + 1));
-	if (!new_rest)
-	{
-		new_rest = NULL;
+	needed = len_buf + *len_rest + 1;
+	if (*capacity == 0)
+		*capacity = 16;
+	while (*capacity < needed)
+		*capacity *= 2;
+	temp = realloc(rest, *capacity);
+	if (!temp)
 		return (NULL);
-	}
+	rest = temp;
 	i = 0;
-	j = 0;
-	while (j < len_rest)
-		new_rest[i++] = rest[j++];
-	j = 0;
-	while (j < len_buf)
-		new_rest[i++] = buf[j++];
-	new_rest[i] = '\0';
-	free(rest);
-	return (new_rest);
+	while (i < len_buf)
+		rest[(*len_rest)++] = buf[i++];
+	rest[*len_rest] = '\0';
+	return (rest);
 }
 
-int	verify_rest(char *rest)
+int	verify_rest(char *rest, size_t len_rest)
 {
-	size_t	i;
+	static size_t	i;
 
-	i = 0;
 	if (!rest)
 		return (0);
-	while (rest[i])
+	while (i < len_rest)
 	{
 		if (rest[i] == '\n')
+		{
+			i = 0;
 			return (1);
+		}
 		i++;
 	}
-	return (0);
-}
-
-
-char	*get_next_line(int fd)
-{
-	static char	*rest;
-	char		buf[BUFFER_SIZE + 1];
-	int			nb_octet_lu;
-	char		*temp;
-	char		*line;
-
-	nb_octet_lu = 1;
-	if (fd < 0)
-		return (NULL);
-	else if (BUFFER_SIZE <= 0)
-		return (NULL);
-	while (nb_octet_lu > 0)
-	{
-		if (verify_rest(rest))
-		{
-			line = extract_line(rest);
-			return (line);
-		}
-		nb_octet_lu = read(fd, buf, BUFFER_SIZE);
-		if (nb_octet_lu == -1)
-		{
-			free(rest);
-			return (rest = NULL);
-		}
-		else if (nb_octet_lu == 0)
-		{
-			if (rest && rest[0] != 0)
-			{
-				line = extract_line(rest);
-				free(rest);
-				rest = NULL;
-				return (line);
-			}
-			else
-				return (rest);
-		}
-		buf[nb_octet_lu] = '\0';
-		temp = ft_join(rest, buf);
-		if (!temp)
-			return (NULL);
-		rest = temp;
-	}
-}
-
-int	main(void)
-{
-	int		fd;
-	char	*res;
-
-	fd = open("/home/rsiba/Stud42/ProgrammingFundamentals/get_next_line/fichier.txt", O_RDONLY);
-	res = get_next_line(fd);
-	printf("%s", res);
-	close (fd);
 	return (0);
 }
