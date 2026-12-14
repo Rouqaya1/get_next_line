@@ -54,6 +54,31 @@ char	*extract_line(char *rest, size_t *len_rest)
 	return (line);
 }
 
+void	*ft_realloc(void *ptr, size_t old_size, size_t new_size)
+{
+	void	*new_ptr;
+	size_t	i;
+
+	if (new_size == 0)
+	{
+		free(ptr);
+		return (NULL);
+	}
+	if (!ptr)
+		return (malloc(new_size));
+	new_ptr = malloc(new_size);
+	if (!new_ptr)
+		return (NULL);
+	i = 0;
+	while (i < old_size && i < new_size)
+	{
+		((char *)new_ptr)[i] = ((char *)ptr)[i];
+		i++;
+	}
+	free(ptr);
+	return (new_ptr);
+}
+
 char	*ft_join(char *rest, char *buf, size_t *capacity, size_t *len_rest)
 {
 	size_t	len_buf;
@@ -69,7 +94,7 @@ char	*ft_join(char *rest, char *buf, size_t *capacity, size_t *len_rest)
 		*capacity = 16;
 	while (*capacity < needed)
 		*capacity *= 2;
-	temp = realloc(rest, *capacity);
+	temp = ft_realloc(rest, *len_rest + 1, *capacity);
 	if (!temp)
 		return (NULL);
 	rest = temp;
