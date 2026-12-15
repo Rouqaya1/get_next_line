@@ -1,4 +1,17 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   get_next_line.c                                    :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: rsiba <rsiba@student.42.fr>                +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/15 14:27:44 by rsiba             #+#    #+#             */
+/*   Updated: 2026/12/15 14:51:46 by rsiba            ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "get_next_line.h"
+
 
 char	*get_next_line(int fd)
 {
@@ -15,7 +28,7 @@ char	*get_next_line(int fd)
 		return (NULL);
 	buf = malloc(sizeof(char) * (BUFFER_SIZE + 1));
 	if (!buf)
-    	return (NULL);
+		return (NULL);
 	while (nb_octet_lu > 0)
 	{
 		if (verify_rest(rest, len_rest))
@@ -31,7 +44,7 @@ char	*get_next_line(int fd)
 			capacity = 0;
 			len_rest = 0;
 			free(buf);
-			return (rest = NULL);
+			return (rest);
 		}
 		else if (nb_octet_lu == 0)
 		{
