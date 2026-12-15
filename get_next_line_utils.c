@@ -79,7 +79,7 @@ void	*ft_realloc(void *ptr, size_t old_size, size_t new_size)
 	return (new_ptr);
 }
 
-char	*ft_join(char *rest, char *buf, size_t *capacity, size_t *len_rest)
+char	*ft_join(char *rest, char *buf, size_t *len_rest)
 {
 	size_t	len_buf;
 	size_t	i;
@@ -90,11 +90,7 @@ char	*ft_join(char *rest, char *buf, size_t *capacity, size_t *len_rest)
 	if (buf)
 		len_buf = ft_strlen(buf);
 	needed = len_buf + *len_rest + 1;
-	if (*capacity == 0)
-		*capacity = 16;
-	while (*capacity < needed)
-		*capacity *= 2;
-	temp = ft_realloc(rest, *len_rest + 1, *capacity);
+	temp = ft_realloc(rest, *len_rest + 1, needed);
 	if (!temp)
 		return (NULL);
 	rest = temp;
