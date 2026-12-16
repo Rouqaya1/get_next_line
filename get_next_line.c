@@ -1,3 +1,14 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   get_next_line.c                                    :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: rsiba <rsiba@student.42.fr>                +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/15 14:27:44 by rsiba             #+#    #+#             */
+/*   Updated: 2026/12/15 14:51:46 by rsiba            ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 #include "get_next_line.h"
 
 static void	ft_free(char **rest, size_t *len_rest, char *buf)
@@ -23,7 +34,6 @@ static int	read_buffer(int fd, char *buf, char **rest, size_t *len_rest)
 	*rest = temp;
 	return (nb_octet_lu);
 }
-
 
 static char	*fin_fichier(char *buf, char **rest, size_t *len_rest)
 {

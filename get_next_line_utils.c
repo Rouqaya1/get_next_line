@@ -6,7 +6,7 @@
 /*   By: rsiba <rsiba@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 12:13:50 by rsiba             #+#    #+#             */
-/*   Updated: 2026/12/07 11:48:28 by rsiba            ###   ########.fr       */
+/*   Updated: 2026/12/15 14:15:58 by rsiba            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,7 +85,7 @@ char	*ft_join(char *rest, char *buf, size_t *len_rest)
 	size_t	i;
 	size_t	needed;
 	char	*temp;
-	
+
 	len_buf = 0;
 	if (buf)
 		len_buf = ft_strlen(buf);
