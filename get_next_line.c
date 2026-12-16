@@ -37,7 +37,7 @@ static int	read_buffer(int fd, char *buf, char **rest, size_t *len_rest)
 
 static char	*fin_fichier(char *buf, char **rest, size_t *len_rest)
 {
-	char			*line;
+	char	*line;
 	
 	if (*rest && (*rest)[0] != 0)
 	{
@@ -52,9 +52,9 @@ static char	*fin_fichier(char *buf, char **rest, size_t *len_rest)
 	}
 }
 
-static void	*read_loop(char **rest, char *buf, size_t *len_rest, int fd)
+static char	*read_loop(char **rest, char *buf, size_t *len_rest, int fd)
 {
-	int				nb_octet_lu;
+	int	nb_octet_lu;
 
 	nb_octet_lu = 1;
 	while (nb_octet_lu > 0)

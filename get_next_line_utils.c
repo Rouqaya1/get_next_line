@@ -31,20 +31,16 @@ char	*extract_line(char *rest, size_t *len_rest)
 	size_t	j;
 
 	i = 0;
-	while (rest[i] != '\n' && rest[i])
+	while (rest[i] && rest[i] != '\n')
 		i++;
-	if (rest[i] == '\n')
-		i++;
+	i += (rest[i] == '\n');
 	len_line = i;
 	line = malloc(sizeof(char) * (len_line + 1));
 	if (!line)
 		return (NULL);
-	i = 0;
-	while (i < len_line)
-	{
+	i = -1;
+	while (++i < len_line)
 		line[i] = rest[i];
-		i++;
-	}
 	line[i] = '\0';
 	j = 0;
 	while (rest[i])
