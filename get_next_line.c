@@ -6,9 +6,10 @@
 /*   By: rsiba <rsiba@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 14:27:44 by rsiba             #+#    #+#             */
-/*   Updated: 2026/12/15 14:51:46 by rsiba            ###   ########.fr       */
+/*   Updated: 2026/12/17 12:23:21 by rsiba            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
 #include "get_next_line.h"
 
 static void	ft_free(char **rest, size_t *len_rest, char *buf)
@@ -38,7 +39,7 @@ static int	read_buffer(int fd, char *buf, char **rest, size_t *len_rest)
 static char	*fin_fichier(char *buf, char **rest, size_t *len_rest)
 {
 	char	*line;
-	
+
 	if (*rest && (*rest)[0] != 0)
 	{
 		line = extract_line(*rest, len_rest);
@@ -71,7 +72,7 @@ static char	*read_loop(char **rest, char *buf, size_t *len_rest, int fd)
 			return (NULL);
 		}
 		else if (nb_octet_lu == 0)
-			return(fin_fichier(buf, rest, len_rest));
+			return (fin_fichier(buf, rest, len_rest));
 		else if (nb_octet_lu == -2)
 			ft_free(rest, len_rest, buf);
 	}
@@ -88,6 +89,6 @@ char	*get_next_line(int fd)
 		return (NULL);
 	buf = malloc(sizeof(char) * (BUFFER_SIZE + 1));
 	if (!buf)
-    	return (NULL);
-    return (read_loop(&rest, buf, &len_rest, fd));
+		return (NULL);
+	return (read_loop(&rest, buf, &len_rest, fd));
 }
